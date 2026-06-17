@@ -17,9 +17,6 @@ load_dotenv()
 project_endpoint = os.getenv("PROJECT_ENDPOINT")
 model_deployment = os.getenv("MODEL_DEPLOYMENT_NAME")
 
-if not project_endpoint or not model_deployment:
-    raise ValueError("PROJECT_ENDPOINT and MODEL_DEPLOYMENT_NAME must be set in .env")
-
 # Global variables to store the client and agent
 agent_client: Optional[AgentsClient] = None
 agent = None
@@ -29,6 +26,8 @@ async def lifespan(app: FastAPI):
     global agent_client, agent
     print("\n[LOG] [STARTUP] Initializing AgentsClient...")
     try:
+        if not project_endpoint or not model_deployment:
+            raise ValueError("PROJECT_ENDPOINT and MODEL_DEPLOYMENT_NAME must be set in .env")
         # Connect to the Agent client
         agent_client = AgentsClient(
             endpoint=project_endpoint,
