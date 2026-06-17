@@ -1,0 +1,7 @@
+python-dotenv
+azure-identity
+azure-ai-agents
+firecrawl-py
+fastapi
+uvicorn
+pytest

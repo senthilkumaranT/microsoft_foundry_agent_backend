@@ -1,0 +1,19 @@
+# Python Virtual Environment
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+
+# Python compilation files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local support tickets
+ticket-*.txt
+
+# OS files
+.DS_Store
+Thumbs.db
